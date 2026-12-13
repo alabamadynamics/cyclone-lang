@@ -45,6 +45,7 @@ unsigned int ncomp(const str t1, const str t2, const int n) {
         } if (t1[ptr] == t2[ptr]) { ptr++; } else { return 1; }
     }
     if (t1[ptr] != t2[ptr]) { return 1; }
+    else { return 0; }
 }
 
 #endif
