@@ -1,5 +1,5 @@
 
-<h1 align="center">Cyclone
+<h1 align="left">Cyclone
 <p align="left">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GNU AGPL v3.0-blue.svg" alt="License: GNU AGPL v3.0"></a></h1>
 
