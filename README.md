@@ -1,4 +1,4 @@
-# cyclone-lang
+# Cyclone
 Python but if Python was actually fast.
 
 # Release Dates
