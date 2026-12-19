@@ -1,8 +1,8 @@
-<h1 align="left">Cyclone
-<p align="left">
+<h1 align="left">Cyclone</h1>
+<p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GNU AGPL v3.0-blue.svg" alt="License: GNU AGPL v3.0"></a>
 
-<p align="left">
+<p align="center">
   A lightweight, Pythonic, and need-for-speed language written in C++20.
 </p>
 
