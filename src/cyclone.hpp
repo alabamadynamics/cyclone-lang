@@ -3,8 +3,7 @@
 #include <iostream>
 #include <string>
 #include "lexer.hpp"
-#include "cvm.h"
-#include "strings.h"
+#include "cvm.hpp"
 // #include "codegen.hpp"
 namespace cyclone {
 	void exec(std::string s) {
