@@ -1,6 +1,6 @@
 
 <p align="center">
-  <img src="assets/Untitled169_20261219133941.png" alt="Project Logo" width="200">
+  <img src="assets/Untitled169_20261219133941.png" alt="Project Logo" width="100">
 </p>
 
 <h1 align="center">Cyclone</h1>
