@@ -1,19 +1,29 @@
+<div align="center">
+  <img src="assets/Untitled169_20261219133941.png" alt="Cyclone Logo" width="110" />
+  <h1>Cyclone</h1>
+  <p><strong>A lightweight, Pythonic, need-for-speed language written in C++20.</strong></p>
 
-<p align="center">
-  <img src="assets/image (1).png" alt="Project Logo" width="100">
-</p>
+  <p>
+    <img src="https://img.shields.io/badge/license-GNU%20AGPL%20v3.0-blue" alt="License: GNU AGPL v3.0" />
+    <img src="https://img.shields.io/badge/C%2B%2B-20-00599C?logo=c%2B%2B&logoColor=white" alt="C++20" />
+    <img src="https://img.shields.io/badge/v1.0-Jan%201%2C%202027-informational" alt="v1.0 Target Date" />
+  </p>
+</div>
 
-<h1 align="center">Cyclone</h1>
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GNU AGPL v3.0-blue.svg" alt="License: GNU AGPL v3.0"></a>
-
-<p align="center">
-  A lightweight, Pythonic, and need-for-speed language written in C++20.
-</p>
-
+---
 
 ## Overview
-"Python but if Python was actually fast"
 
-## Release Dates
-v1.0 - January 1st, 2027, 12:00AM Central Standard Time
+> *"Python, but if Python was actually fast."*
+
+Cyclone combines clean, readable syntax with a native C++20 runtime—giving you the ergonomics of scripting without giving up compiled performance.
+
+---
+
+## Quick Peek
+
+```python
+# Swap this placeholder with real Cyclone syntax once finalized
+fn main():
+    let items = [1, 2, 3, 4]
+    print("Count:", items.len())
