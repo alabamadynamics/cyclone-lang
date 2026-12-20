@@ -19,11 +19,3 @@
 Cyclone combines clean, readable syntax with a native C++20 runtime—giving you the ergonomics of scripting without giving up compiled performance.
 
 ---
-
-## Quick Peek
-
-```python
-# Swap this placeholder with real Cyclone syntax once finalized
-fn main():
-    let items = [1, 2, 3, 4]
-    print("Count:", items.len())
