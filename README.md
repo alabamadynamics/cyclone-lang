@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/Untitled169_20261219133941.png" alt="Cyclone Logo" width="110" />
+  <img src="assets/image (1).png" alt="Cyclone Logo" width="110" />
   <h1>Cyclone</h1>
   <p><strong>A lightweight, Pythonic, need-for-speed language written in C++20.</strong></p>
 
