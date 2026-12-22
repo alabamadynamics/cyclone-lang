@@ -123,7 +123,7 @@ void testLexer(std::string script) {
 #endif
 
 /*
-// I got Gemini the clanker to write this. Uncomment the below snippet if you want to see the lexer's lines per second, which should be about 310k.'
+// I got Gemini the clanker to write this. Uncomment the below snippet if you want to see the lexer's lines per second, which should be about 310k.
 
 #include <chrono>
 
