@@ -29,11 +29,11 @@ Ok so here is how a basic program works:
 #include <vector>
 #define MEBIBYTE 1024 * 1024
 #define debug(x) if (DEBUG_CVM == 1) { std::cout << x; }
-#define DEBUG_CVM 0
 
 std::stack<int32_t> stack;
 unsigned int sp = 0;
 int32_t mem[1] = {};
+int DEBUG_CVM = 0;
 
 typedef enum : uint8_t {
 	PUSH,
