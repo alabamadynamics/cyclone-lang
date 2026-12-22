@@ -6,7 +6,11 @@
 #include "cvm.hpp"
 #include "codegen.hpp"
 
-void exec(std::string s) {
+void exec(std::string_view s, bool d = false) {
+	if (d) {
+		DEBUG_LEXER = true;
+		DEBUG_CVM = 1;
+	}
 	std::vector<uint8_t> m = generate(Lexer::lex(s));
 	interpret(m, m.size());
 }
@@ -21,8 +25,3 @@ void repl() {
 	}
 }
 #endif
-
-int main() {
-	exec("print('Hello World!')\n");
-	return 0;
-}
