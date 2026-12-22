@@ -16,6 +16,13 @@
 
 > *"Python, but if Python was actually fast."*
 
-Cyclone combines clean, readable syntax with a native C++20 runtime—giving you the ergonomics of scripting without giving up compiled performance.
+Cyclone combines the simplicity of Python, blazing-fast performance. Don't believe us? Look at our below benchmarks.
+
+---
+
+---
+
+## Benchmarks
+Lexer (10,000 lines over 500 iterations): 300,000 lines per second.
 
 ---
