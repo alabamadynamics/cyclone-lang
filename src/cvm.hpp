@@ -67,7 +67,7 @@ void interpret(int32_t program[], size_t len) {
                         break;
                     case 0x01:
                         stack.pop();
-                        printf("%lu", stack.top());
+                        printf("%d", stack.top());
                         debug("\n");
                         break;
                     default:
