@@ -4,19 +4,25 @@
 #include <string>
 #include "lexer.hpp"
 #include "cvm.hpp"
-// #include "codegen.hpp"
-namespace cyclone {
-	void exec(std::string s) {
-		// interpret(generate(lex(s)));
-	}
-	void repl() {
-		std::cout << "( Cyclone REPL v0.1 )\n( Enter a line to get started. )\n\n";
-		std::string line = "";
-		while (true) {
-			std::cout << "> ";
-			std::cin >> line;
-			exec(line);
-		}
+#include "codegen.hpp"
+
+void exec(std::string s) {
+	std::vector<uint8_t> m = generate(Lexer::lex(s));
+	interpret(m, m.size());
+}
+
+void repl() {
+	std::cout << "( Cyclone REPL v0.1 )\n( Enter a line to get started. )\n\n";
+	std::string line = "";
+	while (true) {
+		std::cout << "> ";
+		std::cin >> line;
+		exec(line);
 	}
 }
 #endif
+
+int main() {
+	exec("print('Hello World!')\n");
+	return 0;
+}
