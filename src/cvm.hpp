@@ -26,6 +26,7 @@ Ok so here is how a basic program works:
 #include <stdint.h>
 #include <stdlib.h>
 #include <stack>
+#include <vector>
 #define MEBIBYTE 1024 * 1024
 #define debug(x) if (DEBUG_CVM == 1) { std::cout << x; }
 #define DEBUG_CVM 0
@@ -48,7 +49,7 @@ typedef enum : uint8_t {
 	POP
 } Instruction;
 
-void interpret(int32_t program[], size_t len) {
+void interpret(std::vector<uint8_t> program, size_t len) {
     unsigned int ptr = 0;
     while (ptr != len) {
         switch (program[ptr]) {
@@ -148,7 +149,7 @@ void interpret(int32_t program[], size_t len) {
 void testCVM() {
     // print(isNegative(4))
     // exit(0)
-	int32_t program[] = {PUSH, 4, IS_NEGATIVE, PUSH, 0x01, CALL, PUSH, 0, HALT};
+	std::vector<uint8_t> program{PUSH, 4, IS_NEGATIVE, PUSH, 0x01, CALL, PUSH, 0, HALT};
 	interpret(program, sizeof(program) / sizeof(program[0]));
 }
 #endif
