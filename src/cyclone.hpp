@@ -2,6 +2,7 @@
 #define CYCLONE_HPP
 #include <iostream>
 #include <string>
+#include <vector>
 #include "lexer.hpp"
 #include "cvm.hpp"
 #include "codegen.hpp"
@@ -20,7 +21,7 @@ void repl() {
 	std::string line = "";
 	while (true) {
 		std::cout << "> ";
-		std::cin >> line;
+		std::getline(std::cin, line);
 		exec(line);
 	}
 }
