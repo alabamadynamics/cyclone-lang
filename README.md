@@ -6,7 +6,7 @@
   <p>
     <img src="https://img.shields.io/badge/license-GNU%20AGPL%20v3.0-blue" alt="License: GNU AGPL v3.0" />
     <img src="https://img.shields.io/badge/C%2B%2B-20-00599C?logo=c%2B%2B&logoColor=white" alt="C++20" />
-    <img src="https://img.shields.io/badge/v1.0-Jan%201%2C%202027-informational" alt="v1.0 Target Date" />
+    <img src="https://img.shields.io/badge/v0.1-Jan%201%2C%202027-informational" alt="v1.0 Target Date" />
   </p>
 </div>
 
