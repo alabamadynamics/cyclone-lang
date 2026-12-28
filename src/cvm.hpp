@@ -22,9 +22,10 @@ Ok so here is how a basic program works:
 */
 #ifndef CVM_HPP
 #define CVM_HPP
-#include <iostream>
 #include <stdint.h>
 #include <stdlib.h>
+#include <stdio.h>
+#include <iostream>
 #include <stack>
 #include <vector>
 #define MEBIBYTE 1024 * 1024
@@ -34,6 +35,8 @@ std::stack<int32_t> stack;
 unsigned int sp = 0;
 int32_t mem[1] = {};
 int DEBUG_CVM = 0;
+bool calling = false;
+std::stack<std::string_view> pool;
 
 typedef enum : uint8_t {
 	PUSH,
@@ -46,7 +49,8 @@ typedef enum : uint8_t {
 	MODULO,
 	IS_EVEN,
 	IS_NEGATIVE,
-	POP
+	POP,
+	PRINT
 } Instruction;
 
 void interpret(std::vector<uint8_t> program, size_t len) {
@@ -79,6 +83,8 @@ void interpret(std::vector<uint8_t> program, size_t len) {
             case HALT:
                 debug("Exiting...\n");
                 exit(stack.top());
+                ptr++;
+                continue;
             case ADD: {
                 debug("Added.\n");
                 int32_t right = stack.top();
@@ -139,6 +145,10 @@ void interpret(std::vector<uint8_t> program, size_t len) {
                 if (stack.top() >= 0) { stack.push(0); } else { stack.push(1); }
                 ptr++;
                 continue;
+            } case PRINT: {
+            	std::cout << std::string{pool.top()};
+            	ptr++;
+            	continue;
             } default:
                 ptr++;
                 continue;
