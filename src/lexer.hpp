@@ -15,10 +15,9 @@ float(x)
 #include <string>
 #include <vector>
 #include <variant>
-#define tokens std::vector<std::variant<Token, std::string_view>>
+#define tokens std::vector<Token>
 bool DEBUG_LEXER = false;
-
-enum Token {
+enum TokenType {
     LET,
     IDENTIFIER,
     EQUALS,
@@ -29,7 +28,11 @@ enum Token {
     NEWLINE,
     STRING_LIT
 };
-
+struct Token {
+	TokenType t;
+	std::string_view v;
+	unsigned int pos;
+};
 namespace Lexer {
     tokens lex(std::string_view text) {
         tokens out = {};
@@ -38,79 +41,72 @@ namespace Lexer {
         out.reserve(text.size() / 5);
         while (ptr < text.size()) {
             switch (text[ptr]) {
-                case '=': out.push_back(EQUALS); __repr__ += "EQUALS, "; ptr++; continue;
-                case '(': out.push_back(LPAREN); __repr__ += "LPAREN, "; ptr++; continue;
-                case ')': out.push_back(RPAREN); __repr__ += "RPAREN, "; ptr++; continue;
-                case ';': out.push_back(SEMI); __repr__ += "SEMI, "; ptr++; continue;
-                case '\n': out.push_back(NEWLINE); __repr__ += "NEWLINE, "; ptr++; continue;
+                case '=': out.push_back({EQUALS, "", ptr}); __repr__ += "\n\t{EQUALS ''}"; ptr++; continue;
+                case '(': out.push_back({LPAREN, "", ptr}); __repr__ += "\n\t{LPAREN ''}"; ptr++; continue;
+                case ')': out.push_back({RPAREN, "", ptr}); __repr__ += "\n\t{RPAREN ''}"; ptr++; continue;
+                case ';': out.push_back({SEMI, "", ptr}); __repr__ += "\n\t{SEMI ''}"; ptr++; continue;
+                case '\n': out.push_back({NEWLINE, "", ptr}); __repr__ += "\n\t{NEWLINE ''}"; ptr++; continue;
                 case ' ': ptr++; continue;
                 case '\t': ptr++; continue;
                 case '"': {
-                    __repr__ += "STRING_LIT, ";
-                    std::string temp2 = "";
+                    __repr__ += "\n\t{STRING_LIT ";
                     ptr++;
+                    size_t start = ptr;
                     while (text[ptr] != '"') {
-                        temp2 += text[ptr];
                         ptr++;
                     }
-                    std::string_view itemp2 = temp2;
-                    out.push_back(STRING_LIT);
-                    out.push_back(itemp2);
-                    __repr__ += "'" + temp2 + "', ";
+                    std::string_view sv2 = text.substr(start, ptr - start);
+                    out.push_back({STRING_LIT, sv2, ptr});
+                    __repr__ += "'" + std::string(sv2) + "'}";
                     ptr++;
                     continue;
                 } case '\'': {
-                    __repr__ += "STRING_LIT, ";
-                    std::string temp3 = "";
+                    __repr__ += "\n\t{STRING_LIT ";
                     ptr++;
+                    size_t start = ptr;
                     while (text[ptr] != '\'') {
-                        temp3 += text[ptr];
                         ptr++;
                     }
-                    std::string_view itemp3 = temp3;
-                    out.push_back(STRING_LIT);
-                    out.push_back(itemp3);
-                    __repr__ += "'" + temp3 + "', ";
+                    std::string_view sv = text.substr(start, ptr - start);
+                     out.push_back({STRING_LIT, sv, ptr});
+                    __repr__ += "'" + std::string(sv) + "'}";
                     ptr++;
                     continue;
                 } case '`': {
-                    __repr__ += "STRING_LIT, ";
-                    std::string temp4 = "";
+                    __repr__ += "\n\t{STRING_LIT ";
                     ptr++;
+                    size_t start = ptr;
                     while (text[ptr] != '`') {
-                        temp4 += text[ptr];
                         ptr++;
                     }
-                    std::string_view itemp4 = temp4;
-                    out.push_back(STRING_LIT);
-                    out.push_back(itemp4);
-                    __repr__ += "'" + temp4 + "', ";
+                    std::string_view sv1 = text.substr(start, ptr - start);
+                     out.push_back({STRING_LIT, sv1, ptr});
+                    __repr__ += "'" + std::string(sv1) + "'}";
                     ptr++;
                     continue;
                 }
             }
             if (text.substr(ptr, 4) == "let ") {
-                __repr__ += "LET, ";
-                out.push_back(LET);
+                __repr__ += "\n\t{LET ";
+                out.push_back({LET, "", ptr});
                 ptr += 4;
                 continue;
             } else {
-                __repr__ += "IDENTIFIER, ";
+                __repr__ += "\n\t{IDENTIFIER ";
                 std::string temp = "";
-                while (text[ptr] != ' ' && text[ptr] != '(' && text[ptr] != ')' && text[ptr] != ';' && text[ptr] != '\n') {
+                while (text[ptr] != ' ' && text[ptr] != '(' && text[ptr] != ')' && text[ptr] != ';' && text[ptr] != '\n' && text[ptr] != '\0') {
                     temp += text[ptr];
                     ptr++;
                 }
                 std::string_view itemp = temp;
-                out.push_back(STRING_LIT);
-                out.push_back(itemp);
-                __repr__ += "'" + temp + "', ";
+                out.push_back({IDENTIFIER, itemp, ptr});
+                __repr__ += "'" + temp + "'}";
                 continue;
             }
         }
-        out.push_back(EOF_TOKEN);
+        out.push_back({EOF_TOKEN, "", ptr});
         if (DEBUG_LEXER) {
-            std::cout << __repr__ << "EOF}\n";
+            std::cout << __repr__ << "\n\t{EOF ''}\n}\n\n";
         }
         return out;
     }
@@ -120,6 +116,7 @@ void testLexer(std::string script) {
     Lexer::lex(script);
     DEBUG_LEXER = false;
 }
+
 #endif
 
 /*
@@ -173,4 +170,4 @@ int main() {
     std::cout << "Sink: " << sink << "\n";
     return 0;
 }
-*/
+// */
