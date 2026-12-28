@@ -21,6 +21,6 @@ Cyclone combines the simplicity of Python, blazing-fast performance. Don't belie
 ---
 
 ## Benchmarks
-Lexer (10,000 lines over 500 iterations): 300,000 lines per second.
+Lexer (10,000 lines over 500 iterations): On a cold CPU, about 630,000 lines per second.
 
 ---
