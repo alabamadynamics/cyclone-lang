@@ -1,3 +1,8 @@
+/*
+On this day, December 28th, 2026, Cyclone printed it's first message, that being "Hello World!"
+
+It is not very much, but it still works.
+*/
 #ifndef CYCLONE_HPP
 #define CYCLONE_HPP
 #include <iostream>
