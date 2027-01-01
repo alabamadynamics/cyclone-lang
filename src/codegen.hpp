@@ -1,6 +1,5 @@
 #ifndef CODEGEN_HPP
 #define CODEGEN_HPP
-#include "errno.h"
 #include <vector>
 #include <variant>
 #include <string>
