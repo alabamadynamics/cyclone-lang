@@ -8,6 +8,10 @@
 #include "lexer.hpp"
 using enum Instruction;
 
+void error(std::string err, int pos, std::string file, std::string errorType, int exitCode) {
+	std::cout << errorType << " (found in '" << file << "', on column " << pos <<"):\n\t" << err << "\nExiting with error code " << exitCode << ".";
+}
+
 std::vector<uint8_t> generate(tokens Main) {
 	unsigned int i = 0;
 	std::vector<uint8_t> list = {};
@@ -28,7 +32,7 @@ std::vector<uint8_t> generate(tokens Main) {
 				list.push_back(PRINT);
 				i++;
 			} else {
-				error(1, "codegen.hpp", 0, Main[i].pos, "", "SyntaxError", "Expected '(', but it was not found.");
+				error("Expected '(', but it was not found.", Main[i].pos, "codegen.hpp", "SyntaxError", 1);
 				exit(1);
 			}
 			continue;
