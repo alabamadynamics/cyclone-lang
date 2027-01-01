@@ -28,8 +28,15 @@ Ok so here is how a basic program works:
 #include <iostream>
 #include <stack>
 #include <vector>
+#include <map>
+#include <variant>
 #define MEBIBYTE 1024 * 1024
 #define debug(x) if (DEBUG_CVM == 1) { std::cout << x; }
+#if defined(_WIN32)
+		#include <windows.h>
+	#else
+		#include <unistd.h>
+#endif
 
 std::stack<int32_t> stack;
 unsigned int sp = 0;
@@ -37,6 +44,15 @@ int32_t mem[1] = {};
 int DEBUG_CVM = 0;
 bool calling = false;
 std::stack<std::string_view> pool;
+std::map<std::string, std::variant<int, double, std::string>> globals;
+
+void SLEEP(uint32_t s) {
+	#if defined(_WIN32)
+		Sleep(s * 1000);
+	#else
+		sleep(s);
+	#endif
+}
 
 typedef enum : uint8_t {
 	PUSH,
@@ -50,7 +66,8 @@ typedef enum : uint8_t {
 	IS_EVEN,
 	IS_NEGATIVE,
 	POP,
-	PRINT
+	PRINT,
+	PAUSE
 } Instruction;
 
 void interpret(std::vector<uint8_t> program, size_t len) {
@@ -132,6 +149,7 @@ void interpret(std::vector<uint8_t> program, size_t len) {
                 continue;
             } case POP: {
                 mem[0] = stack.top();
+                debug("Popping.\n");
                 for (int i = 0; i <= program[ptr + 1]; i++) {
                     stack.pop();
                 }
@@ -146,7 +164,13 @@ void interpret(std::vector<uint8_t> program, size_t len) {
                 ptr++;
                 continue;
             } case PRINT: {
+            	debug("Printing...\n");
             	std::cout << std::string{pool.top()};
+            	ptr++;
+            	continue;
+            } case PAUSE: {
+            	debug("Sleeping.\n");
+            	SLEEP(stack.top());
             	ptr++;
             	continue;
             } default:
